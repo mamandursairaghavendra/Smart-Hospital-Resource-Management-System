@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Banker's Algorithm</h1>
+
+<p class="subtitle">
+    Analyze whether the current hospital resource allocation
+    is in a safe or unsafe state.
+</p>
+
+
+<!-- =====================================================
+     ALGORITHM INFORMATION
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>Banker's Algorithm</h2>
+
+    <div class="scheduling-rules">
+
+        <span>
+            Allocation = Currently Assigned
+        </span>
+
+        <span>
+            Maximum = Maximum Demand
+        </span>
+
+        <span>
+            Need = Maximum − Allocation
+        </span>
+
+        <span>
+            Available = Free Resources
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     AVAILABLE RESOURCES
+     ===================================================== -->
+
+<h2>Available Resources</h2>
+
+<div class="table-card">
+
+    <div class="resource-vector">
+
+        {% for resource in resources %}
+
+        <div class="vector-item">
+
+            <strong>
+                {{ resource["resource_name"] }}
+            </strong>
+
+            <span>
+                {{ resource["available"] }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ALLOCATION MATRIX
+     ===================================================== -->
+
+<h2>Allocation Matrix</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Process</th>
+
+                    {% for resource in resources %}
+
+                    <th>
+                        {{ resource["resource_name"] }}
+                    </th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(patients|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            P{{ "%03d"|format(
+                                patients[i]["patient_id"]
+                            ) }}
+                        </strong>
+
+                        -
+                        {{ patients[i]["name"] }}
+
+                    </td>
+
+                    {% for value in allocation[i] %}
+
+                    <td>
+                        {{ value }}
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="{{ resources|length + 1 }}">
+                        No patient processes available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAXIMUM MATRIX
+     ===================================================== -->
+
+<h2>Maximum Demand Matrix</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Process</th>
+
+                    {% for resource in resources %}
+
+                    <th>
+                        {{ resource["resource_name"] }}
+                    </th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(patients|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            P{{ "%03d"|format(
+                                patients[i]["patient_id"]
+                            ) }}
+                        </strong>
+
+                        -
+                        {{ patients[i]["name"] }}
+
+                    </td>
+
+                    {% for value in maximum[i] %}
+
+                    <td>
+                        {{ value }}
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="{{ resources|length + 1 }}">
+                        No processes available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NEED MATRIX
+     ===================================================== -->
+
+<h2>Need Matrix</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Process</th>
+
+                    {% for resource in resources %}
+
+                    <th>
+                        {{ resource["resource_name"] }}
+                    </th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(patients|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            P{{ "%03d"|format(
+                                patients[i]["patient_id"]
+                            ) }}
+                        </strong>
+
+                        -
+                        {{ patients[i]["name"] }}
+
+                    </td>
+
+                    {% for value in need[i] %}
+
+                    <td>
+                        {{ value }}
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="{{ resources|length + 1 }}">
+                        No need matrix available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SAFETY RESULT
+     ===================================================== -->
+
+<h2>Safety Analysis</h2>
+
+<div class="
+    safety-result
+    {% if is_safe %}
+        safe-state
+    {% else %}
+        unsafe-state
+    {% endif %}
+">
+
+    {% if is_safe %}
+
+        <div class="safety-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <h2>
+                SAFE STATE
+            </h2>
+
+            <p>
+                The system can allocate resources to all
+                processes without entering deadlock.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="safety-icon">
+            !
+        </div>
+
+        <div>
+
+            <h2>
+                UNSAFE STATE
+            </h2>
+
+            <p>
+                The current resource allocation does not
+                guarantee that all processes can finish safely.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     SAFE SEQUENCE
+     ===================================================== -->
+
+<h2>Safe Sequence</h2>
+
+<div class="table-card">
+
+    {% if safe_sequence %}
+
+        <div class="safe-sequence">
+
+            {% for process_index in safe_sequence %}
+
+                <span class="sequence-process">
+
+                    P{{ "%03d"|format(
+                        patients[process_index]["patient_id"]
+                    ) }}
+
+                </span>
+
+                {% if not loop.last %}
+
+                    <span class="sequence-arrow">
+                        →
+                    </span>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            No safe sequence exists.
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     OS CONCEPT
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        Banker's Algorithm OS Mapping
+    </h2>
+
+    <div class="mapping-grid">
+
+        <div>
+
+            <strong>
+                Patient
+            </strong>
+
+            <span>
+                → OS Process
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Hospital Resource
+            </strong>
+
+            <span>
+                → System Resource
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Allocation
+            </strong>
+
+            <span>
+                → Resources Currently Held
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Maximum
+            </strong>
+
+            <span>
+                → Maximum Resource Demand
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Need
+            </strong>
+
+            <span>
+                → Maximum − Allocation
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Safe Sequence
+            </strong>
+
+            <span>
+                → Processes Can Finish Safely
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

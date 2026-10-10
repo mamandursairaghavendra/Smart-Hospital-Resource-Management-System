@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Patient &amp; Process Management</h1>
+
+<p class="subtitle">
+    Register patients and automatically create corresponding OS processes.
+</p>
+
+<!-- REGISTER PATIENT -->
+
+<div class="form-card">
+
+    <h2>Register Patient</h2>
+
+    <form method="POST" action="{{ url_for('patients') }}">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Patient Name</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" min="1" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="Emergency">Emergency</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Surgery">Surgery</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Emergency Level</label>
+                <select name="emergency_level" required>
+                    <option value="">Select Level</option>
+                    <option value="CRITICAL">CRITICAL</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="NORMAL">NORMAL</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Arrival Time</label>
+                <input type="time" name="arrival_time" required>
+            </div>
+
+            <div class="form-group">
+                <label>Burst Time (minutes)</label>
+                <input type="number" name="burst_time" min="1" required>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label>Required Resources</label>
+                <input
+                    type="text"
+                    name="required_resources"
+                    placeholder="Example: ICU Bed, Doctor, Ventilator"
+                >
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-button">
+            Register Patient
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- PATIENT TABLE -->
+
+<div class="table-card">
+
+    <div class="table-header">
+        <h2>Patient Records</h2>
+    </div>
+
+    {% if patients %}
+
+    <div class="clean-table-wrapper">
+
+        <table class="clean-table">
+
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Department</th>
+                    <th>Emergency</th>
+                    <th>Arrival</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <td>
+                        P{{ "%03d"|format(patient["patient_id"]) }}
+                    </td>
+
+                    <td>
+                        <strong>{{ patient["name"] }}</strong>
+                    </td>
+
+                    <td>
+                        {{ patient["age"] }}
+                    </td>
+
+                    <td>
+                        {{ patient["department"] }}
+                    </td>
+
+                    <td>
+                        <span class="level-{{ patient['emergency_level']|lower }}">
+                            {{ patient["emergency_level"] }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ patient["arrival_time"] }}
+                    </td>
+
+                    <td>
+                        {{ patient["priority"] }}
+                    </td>
+
+                    <td>
+                        {{ patient["status"] }}
+                    </td>
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'delete_patient',
+                                patient_id=patient['patient_id']
+                            ) }}"
+                            onsubmit="return confirm(
+                                'Delete this patient and related records?'
+                            );"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete-button"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        No patient records available.
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- OS PROCESS TABLE -->
+
+<div class="table-card">
+
+    <div class="table-header">
+        <h2>OS Process Records</h2>
+
+        <p>
+            Each patient automatically creates one OS process.
+        </p>
+    </div>
+
+    {% if processes %}
+
+    <div class="clean-table-wrapper">
+
+        <table class="clean-table">
+
+            <thead>
+                <tr>
+                    <th>Process ID</th>
+                    <th>Patient</th>
+                    <th>Department</th>
+                    <th>Arrival</th>
+                    <th>Burst Time</th>
+                    <th>Priority</th>
+                    <th>Emergency</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for process in processes %}
+
+                <tr>
+
+                    <td>
+                        P{{ "%03d"|format(process["patient_id"]) }}
+                    </td>
+
+                    <td>
+                        <strong>{{ process["name"] }}</strong>
+                    </td>
+
+                    <td>
+                        {{ process["department"] }}
+                    </td>
+
+                    <td>
+                        {{ process["arrival_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["burst_time"] }} min
+                    </td>
+
+                    <td>
+                        {{ process["priority"] }}
+                    </td>
+
+                    <td>
+                        <span class="level-{{ process['emergency_level']|lower }}">
+                            {{ process["emergency_level"] }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ process["status"] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        No OS process records available.
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- OS CONCEPT -->
+
+<div class="info-card">
+
+    <h2>OS Concept</h2>
+
+    <p>
+        Each registered patient is represented as an operating system
+        process. The emergency level determines the process priority,
+        which is used by the priority scheduling module.
+    </p>
+
+</div>
+
+{% endblock %}

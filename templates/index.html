@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    Smart Hospital Resource Management System
+</h1>
+
+<p class="subtitle">
+    Operating System based hospital resource management and
+    process scheduling system.
+</p>
+
+
+<!-- =====================================================
+     WELCOME CARD
+     ===================================================== -->
+
+<div class="welcome-card">
+
+    <h2>
+        Hospital Resource Management Dashboard
+    </h2>
+
+    <p>
+        This system demonstrates Operating System concepts
+        in a hospital environment. Patients are represented
+        as OS processes and hospital facilities are treated
+        as limited system resources.
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     DASHBOARD STATISTICS
+     ===================================================== -->
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+
+
+        <div>
+
+            <h3>
+                Patients
+            </h3>
+
+            <strong>
+                {{ patient_count }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+       
+
+        <div>
+
+            <h3>
+                OS Processes
+            </h3>
+
+            <strong>
+                {{ process_count }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        
+        <div>
+
+            <h3>
+                Resources
+            </h3>
+
+            <strong>
+                {{ resource_count }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        
+
+        <div>
+
+            <h3>
+                Safety
+            </h3>
+
+            <strong>
+                Banker's
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PROJECT MODULES
+     ===================================================== -->
+
+<h2 class="section-title">
+    Project Modules
+</h2>
+
+
+<div class="module-grid">
+
+
+    <div class="module-card">
+
+        
+
+        <h3>
+            Patient & Process Management
+        </h3>
+
+        <p>
+            Register patients and automatically create
+            corresponding Operating System processes.
+        </p>
+
+        <a
+            href="{{ url_for('patients') }}"
+            class="module-button"
+        >
+            Open Patients
+        </a>
+
+    </div>
+
+
+    <div class="module-card">
+
+        
+
+        <h3>
+            Resource Management
+        </h3>
+
+        <p>
+            Manage beds, doctors, nurses, ventilators
+            and other hospital resources.
+        </p>
+
+        <a
+            href="{{ url_for('resources') }}"
+            class="module-button"
+        >
+            Open Resources
+        </a>
+
+    </div>
+
+
+    <div class="module-card">
+
+        
+        <h3>
+            Priority Scheduling
+        </h3>
+
+        <p>
+            Schedule hospital processes using
+            priority-based CPU scheduling.
+        </p>
+
+        <a
+            href="{{ url_for('scheduling') }}"
+            class="module-button"
+        >
+            Open Scheduling
+        </a>
+
+    </div>
+
+
+    <div class="module-card">
+
+       
+
+        <h3>
+            Banker's Algorithm
+        </h3>
+
+        <p>
+            Determine whether resource allocation
+            is in a safe or unsafe state.
+        </p>
+
+        <a
+            href="{{ url_for('bankers') }}"
+            class="module-button"
+        >
+            Open Banker's
+        </a>
+
+    </div>
+
+
+    <div class="module-card">
+
+       
+
+        <h3>
+            Deadlock Detection
+        </h3>
+
+        <p>
+            Detect possible deadlocks between
+            hospital processes and resources.
+        </p>
+
+        <a
+            href="{{ url_for('deadlock') }}"
+            class="module-button"
+        >
+            Open Deadlock
+        </a>
+
+    </div>
+
+
+    <div class="module-card">
+
+        
+
+        <h3>
+            Performance Analysis
+        </h3>
+
+        <p>
+            Analyze waiting time, turnaround time,
+            throughput and resource utilization.
+        </p>
+
+        <a
+            href="{{ url_for('performance') }}"
+            class="module-button"
+        >
+            Open Performance
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     OS CONCEPTS
+     ===================================================== -->
+
+<div class="os-concept">
+
+    <h2>
+        Operating System Concepts Used
+    </h2>
+
+    <div class="concept-list">
+
+        <span>
+            Process Management
+        </span>
+
+        <span>
+            CPU Scheduling
+        </span>
+
+        <span>
+            Resource Allocation
+        </span>
+
+        <span>
+            Deadlock
+        </span>
+
+        <span>
+            Banker's Algorithm
+        </span>
+
+        <span>
+            Performance Analysis
+        </span>
+
+    </div>
+
+</div>
+
+{% endblock %}

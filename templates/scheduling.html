@@ -1,0 +1,507 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    Priority Scheduling
+</h1>
+
+<p class="subtitle">
+    Non-preemptive priority CPU scheduling for hospital processes.
+</p>
+
+
+<!-- =====================================================
+     SCHEDULING RULE
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        Scheduling Algorithm
+    </h2>
+
+    <div class="scheduling-rules">
+
+        <span>
+            Priority 1 = Critical
+        </span>
+
+        <span>
+            Priority 2 = High
+        </span>
+
+        <span>
+            Priority 3 = Normal
+        </span>
+
+        <span>
+            Lower number = Higher priority
+        </span>
+
+        <span>
+            Non-Preemptive
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PROCESS QUEUE
+     ===================================================== -->
+
+<h2>
+    Ready Queue
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>PID</th>
+                    <th>Patient</th>
+                    <th>Department</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for process in processes %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            P{{ "%03d"|format(process["patient_id"]) }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ process["name"] }}
+                    </td>
+
+                    <td>
+                        {{ process["department"] }}
+                    </td>
+
+                    <td>
+                        {{ process["arrival_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["burst_time"] }}
+                    </td>
+
+                    <td>
+
+                        {% if process["priority"] == 1 %}
+
+                            <span class="priority-one">
+                                1 — Highest
+                            </span>
+
+                        {% elif process["priority"] == 2 %}
+
+                            <span class="priority-two">
+                                2 — High
+                            </span>
+
+                        {% else %}
+
+                            <span class="priority-three">
+                                3 — Normal
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <span class="process-state">
+                            {{ process["status"] }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+                        No processes available for scheduling.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GANTT CHART
+     ===================================================== -->
+
+<h2>
+    Gantt Chart
+</h2>
+
+<div class="table-card">
+
+    {% if gantt %}
+
+    <div class="gantt-wrapper">
+
+        <div class="gantt-chart">
+
+            {% for item in gantt %}
+
+            <div
+                class="gantt-block"
+                style="flex-grow: {{ item['duration'] }};"
+            >
+
+                <strong>
+                    {{ item["pid"] }}
+                </strong>
+
+                <small>
+                    {{ item["name"] }}
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="gantt-times">
+
+            {% for item in gantt %}
+
+                <span>
+                    {{ item["start"] }}
+                </span>
+
+                {% if loop.last %}
+
+                    <span>
+                        {{ item["completion"] }}
+                    </span>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            No processes available to create Gantt chart.
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     SCHEDULING RESULTS
+     ===================================================== -->
+
+<h2>
+    Scheduling Results
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>PID</th>
+                    <th>Patient</th>
+                    <th>Priority</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Start</th>
+                    <th>Completion</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in schedule %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            P{{ "%03d"|format(item["patient_id"]) }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ item["name"] }}
+                    </td>
+
+                    <td>
+                        {{ item["priority"] }}
+                    </td>
+
+                    <td>
+                        {{ item["arrival_time"] }}
+                    </td>
+
+                    <td>
+                        {{ item["burst_time"] }}
+                    </td>
+
+                    <td>
+                        {{ item["start_time"] }}
+                    </td>
+
+                    <td>
+                        {{ item["completion_time"] }}
+                    </td>
+
+                    <td>
+                        {{ item["waiting_time"] }}
+                    </td>
+
+                    <td>
+                        {{ item["turnaround_time"] }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9">
+                        No scheduling results available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERFORMANCE SUMMARY
+     ===================================================== -->
+
+<h2>
+    Scheduling Performance
+</h2>
+
+<div class="dashboard-grid scheduling-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            ⏳
+        </div>
+
+        <div>
+
+            <h3>
+                Average Waiting Time
+            </h3>
+
+            <strong>
+                {{ "%.2f"|format(average_waiting) }}
+            </strong>
+
+            <span class="unit-label">
+                time units
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🔄
+        </div>
+
+        <div>
+
+            <h3>
+                Average Turnaround
+            </h3>
+
+            <strong>
+                {{ "%.2f"|format(average_turnaround) }}
+            </strong>
+
+            <span class="unit-label">
+                time units
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📈
+        </div>
+
+        <div>
+
+            <h3>
+                Throughput
+            </h3>
+
+            <strong>
+                {{ "%.3f"|format(throughput) }}
+            </strong>
+
+            <span class="unit-label">
+                processes / unit
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     OS CONCEPT
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        CPU Scheduling Concept
+    </h2>
+
+    <div class="mapping-grid">
+
+        <div>
+
+            <strong>
+                Patient
+            </strong>
+
+            <span>
+                → OS Process
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Emergency Level
+            </strong>
+
+            <span>
+                → Scheduling Priority
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Burst Time
+            </strong>
+
+            <span>
+                → CPU Service Time
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Waiting Time
+            </strong>
+
+            <span>
+                → Time in Ready Queue
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Turnaround Time
+            </strong>
+
+            <span>
+                → Completion − Arrival
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Gantt Chart
+            </strong>
+
+            <span>
+                → CPU Execution Timeline
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

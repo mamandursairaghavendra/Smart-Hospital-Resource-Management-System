@@ -1,0 +1,1534 @@
+/* =========================================================
+   SMART HOSPITAL RESOURCE MANAGEMENT SYSTEM
+   MAIN GLOBAL CSS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #173b5d;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    background: #123f68;
+    border-top: 4px solid #0c2c49;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-container {
+    width: 94%;
+    max-width: 1400px;
+    margin: auto;
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+
+    padding: 9px 11px;
+    border-radius: 5px;
+
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.main-container {
+    width: 94%;
+    max-width: 1400px;
+
+    margin: auto;
+    padding: 35px 0;
+}
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1 {
+    margin-top: 0;
+    font-size: 34px;
+    color: #123f68;
+}
+
+h2 {
+    color: #173b5d;
+}
+
+.subtitle {
+    color: #5b7188;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   DASHBOARD / HOME
+   ========================================================= */
+
+.welcome-card,
+.module-card,
+.os-concept {
+    background: white;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.welcome-card {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.welcome-card h2 {
+    margin-top: 0;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.module-card {
+    padding: 22px;
+    min-height: 180px;
+
+    transition: 0.2s;
+}
+
+.module-card:hover {
+    transform: translateY(-2px);
+}
+
+.module-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.module-card h3 {
+    margin: 5px 0 10px;
+    color: #123f68;
+}
+
+.module-card p {
+    color: #5b7188;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.os-concept {
+    margin-top: 25px;
+    padding: 22px;
+}
+
+.os-concept h2 {
+    margin-top: 0;
+}
+
+.concept-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.concept-list span {
+    background: #eaf1f8;
+    color: #123f68;
+
+    padding: 8px 12px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   STEP 1 - PATIENT MANAGEMENT
+   ========================================================= */
+
+.form-card,
+.table-card,
+.info-card {
+    background: #ffffff;
+    border-radius: 10px;
+
+    padding: 22px;
+    margin-bottom: 24px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h2,
+.info-card h2 {
+    margin-top: 0;
+}
+
+/* Form */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-wide {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #173b5d;
+
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ccd7e2;
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #123f68;
+
+    box-shadow: 0 0 0 2px rgba(18, 63, 104, 0.08);
+}
+
+.form-group small {
+    margin-top: 4px;
+
+    color: #718096;
+
+    font-size: 11px;
+}
+
+/* Priority information */
+
+.priority-info {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    align-items: center;
+
+    margin: 18px 0;
+
+    padding: 12px;
+
+    background: #f4f7fb;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+.priority-info span {
+    font-weight: 700;
+}
+
+/* Button */
+
+.primary-button {
+    border: none;
+    border-radius: 6px;
+
+    padding: 11px 18px;
+
+    background: #123f68;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #0c2c49;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container th {
+    background: #eaf1f8;
+
+    color: #123f68;
+
+    text-align: left;
+
+    padding: 11px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.table-container td {
+    padding: 10px 11px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+.table-container tr:last-child td {
+    border-bottom: none;
+}
+
+.table-container tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================================
+   EMERGENCY BADGES
+   ========================================================= */
+
+.badge {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.critical {
+    background: #ffe5e5;
+    color: #a40000;
+}
+
+.high {
+    background: #fff0d6;
+    color: #945500;
+}
+
+.normal {
+    background: #e5f4ea;
+    color: #246b3c;
+}
+
+/* =========================================================
+   PRIORITY
+   ========================================================= */
+
+.priority-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+
+    background: #eaf1f8;
+    color: #123f68;
+
+    font-weight: 800;
+}
+
+.priority-one {
+    color: #a40000;
+    font-weight: 700;
+}
+
+.priority-two {
+    color: #945500;
+    font-weight: 700;
+}
+
+.priority-three {
+    color: #246b3c;
+    font-weight: 700;
+}
+
+/* =========================================================
+   PROCESS STATE
+   ========================================================= */
+
+.process-state {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    background: #eaf1f8;
+    color: #123f68;
+
+    border-radius: 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   OS MAPPING
+   ========================================================= */
+
+.mapping-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.mapping-grid div {
+    padding: 12px;
+
+    background: #f4f7fb;
+
+    border-radius: 6px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.mapping-grid strong {
+    color: #123f68;
+    font-size: 13px;
+}
+
+.mapping-grid span {
+    color: #5b7188;
+    font-size: 12px;
+}
+
+/* =========================================================
+   FLASH MESSAGE
+   ========================================================= */
+
+.flash-container {
+    width: 94%;
+    max-width: 1400px;
+
+    margin: 15px auto 0;
+}
+
+.flash-message {
+    padding: 12px 15px;
+
+    background: #e8f3ff;
+
+    border-left: 4px solid #123f68;
+
+    border-radius: 6px;
+
+    color: #123f68;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    text-align: center;
+
+    padding: 20px;
+
+    color: #5b7188;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-wide {
+        grid-column: auto;
+    }
+
+    .mapping-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 12px 0;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .mapping-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   DASHBOARD STATISTICS
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 10px;
+
+    padding: 20px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf1f8;
+
+    border-radius: 8px;
+
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    margin: 0 0 7px;
+
+    color: #5b7188;
+
+    font-size: 14px;
+}
+
+.stat-card strong {
+    color: #123f68;
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.section-title {
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   MODULE BUTTON
+   ========================================================= */
+
+.module-button {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    padding: 8px 12px;
+
+    background: #123f68;
+    color: white;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.module-button:hover {
+    background: #0c2c49;
+}
+
+
+/* =========================================================
+   DASHBOARD RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   STEP 2 - RESOURCE MANAGEMENT
+   ========================================================= */
+
+.resource-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 12px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.resource-badge.available {
+    background: #e5f4ea;
+    color: #246b3c;
+}
+
+.resource-badge.partial {
+    background: #fff0d6;
+    color: #945500;
+}
+
+.resource-badge.unavailable {
+    background: #ffe5e5;
+    color: #a40000;
+}
+
+.resource-note {
+    margin: 18px 0;
+
+    padding: 12px;
+
+    background: #f4f7fb;
+
+    border-radius: 6px;
+
+    color: #5b7188;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.resource-note strong {
+    color: #123f68;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.release-button {
+    border: none;
+
+    padding: 7px 12px;
+
+    border-radius: 5px;
+
+    background: #ffe5e5;
+
+    color: #a40000;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.release-button:hover {
+    background: #ffd2d2;
+}
+/* =========================================================
+   STEP 3 - PRIORITY SCHEDULING
+   ========================================================= */
+
+.scheduling-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.scheduling-rules span {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    background: #eaf1f8;
+    color: #123f68;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   GANTT CHART
+   ========================================================= */
+
+.gantt-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.gantt-chart {
+    display: flex;
+
+    width: 100%;
+    min-width: 600px;
+
+    height: 65px;
+
+    border: 1px solid #ccd7e2;
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    background: #f4f7fb;
+}
+
+.gantt-block {
+    min-width: 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 5px;
+
+    background: #eaf1f8;
+
+    border-right: 1px solid #ffffff;
+
+    color: #123f68;
+
+    text-align: center;
+}
+
+.gantt-block strong {
+    font-size: 12px;
+}
+
+.gantt-block small {
+    margin-top: 3px;
+
+    font-size: 9px;
+
+    overflow: hidden;
+
+    max-width: 90%;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.gantt-times {
+    min-width: 600px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 6px;
+
+    color: #5b7188;
+
+    font-size: 10px;
+}
+
+.empty-message {
+    padding: 20px;
+
+    text-align: center;
+
+    color: #718096;
+
+    font-size: 13px;
+}
+
+.unit-label {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #718096;
+
+    font-size: 10px;
+}
+
+.scheduling-stats {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   STEP 3 RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .gantt-chart,
+    .gantt-times {
+        min-width: 500px;
+    }
+
+}
+/* =========================================================
+   STEP 4 - BANKER'S ALGORITHM
+   ========================================================= */
+
+.resource-vector {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+.vector-item {
+    background: #f4f7fb;
+
+    border-radius: 7px;
+
+    padding: 13px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.vector-item strong {
+    color: #123f68;
+
+    font-size: 12px;
+}
+
+.vector-item span {
+    color: #123f68;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SAFETY RESULT
+   ========================================================= */
+
+.safety-result {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 24px;
+
+    border-radius: 10px;
+}
+
+.safety-result h2 {
+    margin: 0 0 6px;
+}
+
+.safety-result p {
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #5b7188;
+}
+
+.safe-state {
+    background: #e5f4ea;
+
+    border-left: 5px solid #246b3c;
+}
+
+.safe-state h2 {
+    color: #246b3c;
+}
+
+.unsafe-state {
+    background: #ffe5e5;
+
+    border-left: 5px solid #a40000;
+}
+
+.unsafe-state h2 {
+    color: #a40000;
+}
+
+.safety-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    font-size: 24px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SAFE SEQUENCE
+   ========================================================= */
+
+.safe-sequence {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding: 10px;
+}
+
+.sequence-process {
+    padding: 9px 14px;
+
+    background: #eaf1f8;
+
+    color: #123f68;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.sequence-arrow {
+    color: #5b7188;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   STEP 4 RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .resource-vector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .resource-vector {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   STEP 5 - DEADLOCK DETECTION
+   ========================================================= */
+
+.deadlock-warning {
+    margin-bottom: 24px;
+}
+
+.deadlock-process {
+    display: inline-block;
+
+    padding: 8px 14px;
+
+    background: #ffe5e5;
+
+    color: #a40000;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DEADLOCK RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .resource-vector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+/* =========================================================
+   STEP 6 - PERFORMANCE ANALYSIS
+   ========================================================= */
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+
+.performance-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+.performance-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf4fa;
+
+    border-radius: 10px;
+
+    font-size: 24px;
+}
+
+
+.performance-card span {
+    color: #60758d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.performance-card h2 {
+    margin: 5px 0 0;
+    color: #0b416e;
+}
+
+
+.metric-card {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.metric-card span {
+    color: #60758d;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.metric-card strong {
+    color: #0b416e;
+
+    font-size: 26px;
+}
+
+
+.metric-card small {
+    color: #718399;
+}
+
+
+/* =========================================================
+   RESOURCE UTILIZATION BAR
+   ========================================================= */
+
+.utilization-cell {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.utilization-bar {
+    width: 130px;
+    height: 9px;
+
+    background: #e6edf4;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+.utilization-fill {
+    height: 100%;
+
+    background: #164d79;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .performance-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   PROFESSIONAL DASHBOARD
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin: 25px 0 34px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 12px;
+    min-height: 115px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-content span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #5b7188;
+}
+
+.dashboard-content strong {
+    font-size: 30px;
+    color: #123f68;
+    line-height: 1;
+}
+
+
+/* PROJECT MODULES */
+
+.section-title {
+    margin-top: 5px;
+    margin-bottom: 22px;
+    font-size: 30px;
+    color: #123f68;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.module-card {
+    background: #ffffff;
+    border-radius: 12px;
+    min-height: 270px;
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.module-card h3 {
+    margin: 0 0 16px;
+    color: #123f68;
+    font-size: 23px;
+    line-height: 1.25;
+}
+
+.module-card p {
+    margin: 0 0 25px;
+    color: #5b7188;
+    font-size: 16px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.module-button {
+    display: inline-block;
+    width: fit-content;
+
+    padding: 10px 16px;
+
+    background: #123f68;
+    color: #ffffff;
+
+    text-decoration: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: background 0.2s ease;
+}
+
+.module-button:hover {
+    background: #0c2c49;
+}
+
+
+/* OS CONCEPTS */
+
+.os-concept {
+    margin-top: 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.os-concept h2 {
+    margin-top: 0;
+    color: #123f68;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        min-height: 100px;
+    }
+
+}
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+.delete-button {
+    background: #b42318;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delete-button:hover {
+    background: #8f1c14;
+}
+/* =========================================================
+   CLEAN PATIENT TABLE
+   ========================================================= */
+
+.clean-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.clean-table th {
+    background: #123f68;
+    color: #ffffff;
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.clean-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e5eaf0;
+    color: #34495e;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.clean-table tbody tr:hover {
+    background: #f7f9fb;
+}
+
+.clean-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Emergency levels */
+
+.level-critical {
+    color: #b42318;
+    font-weight: 700;
+}
+
+.level-high {
+    color: #b54708;
+    font-weight: 700;
+}
+
+.level-normal {
+    color: #267044;
+    font-weight: 700;
+}
+
+/* Delete button */
+
+.delete-button {
+    background: #b42318;
+    color: #ffffff;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delete-button:hover {
+    background: #8f1c14;
+}
+
+/* Table card */
+
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.table-header {
+    margin-bottom: 18px;
+}
+
+.table-header h2 {
+    margin: 0;
+    color: #123f68;
+    font-size: 23px;
+}
+
+.table-header p {
+    margin: 7px 0 0;
+    color: #6b7c8f;
+    font-size: 14px;
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: #718096;
+    background: #f8fafc;
+    border-radius: 8px;
+}

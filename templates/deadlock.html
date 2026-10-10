@@ -1,0 +1,604 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    Deadlock Detection
+</h1>
+
+<p class="subtitle">
+    Detect whether hospital processes are waiting for resources
+    in a deadlock situation.
+</p>
+
+
+<!-- =====================================================
+     ALGORITHM INFORMATION
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        Deadlock Detection Algorithm
+    </h2>
+
+    <div class="scheduling-rules">
+
+        <span>
+            Allocation = Resources Currently Held
+        </span>
+
+        <span>
+            Request = Resources Still Required
+        </span>
+
+        <span>
+            Available = Free Resources
+        </span>
+
+        <span>
+            Finish = Process Can Complete
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SCENARIO SELECTION
+     ===================================================== -->
+
+<h2>
+    Detection Scenario
+</h2>
+
+<div class="form-card">
+
+    <form
+        method="POST"
+        action="{{ url_for('deadlock') }}"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Select Scenario
+                </label>
+
+                <select
+                    name="scenario"
+                    required
+                >
+
+                    <option
+                        value="safe"
+                        {% if scenario == "safe" %}
+                            selected
+                        {% endif %}
+                    >
+                        Safe - No Deadlock
+                    </option>
+
+                    <option
+                        value="deadlock"
+                        {% if scenario == "deadlock" %}
+                            selected
+                        {% endif %}
+                    >
+                        Deadlock Scenario
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="resource-note">
+
+            <strong>
+                Demonstration:
+            </strong>
+
+            The deadlock scenario creates circular waiting
+            between three hospital processes and three resources.
+
+        </div>
+
+        <button
+            type="submit"
+            class="primary-button"
+        >
+            Run Deadlock Detection
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+     AVAILABLE RESOURCES
+     ===================================================== -->
+
+<h2>
+    Available Resources
+</h2>
+
+<div class="table-card">
+
+    <div class="resource-vector">
+
+        {% for i in range(resource_names|length) %}
+
+        <div class="vector-item">
+
+            <strong>
+                {{ resource_names[i] }}
+            </strong>
+
+            <span>
+                {{ available[i] }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ALLOCATION MATRIX
+     ===================================================== -->
+
+<h2>
+    Allocation Matrix
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Process
+                    </th>
+
+                    {% for name in resource_names %}
+
+                    <th>
+                        {{ name }}
+                    </th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(process_names|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ process_names[i] }}
+                        </strong>
+
+                    </td>
+
+                    {% for value in allocation[i] %}
+
+                    <td>
+                        {{ value }}
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     REQUEST MATRIX
+     ===================================================== -->
+
+<h2>
+    Request Matrix
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Process
+                    </th>
+
+                    {% for name in resource_names %}
+
+                    <th>
+                        {{ name }}
+                    </th>
+
+                    {% endfor %}
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(process_names|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ process_names[i] }}
+                        </strong>
+
+                    </td>
+
+                    {% for value in request_matrix[i] %}
+
+                    <td>
+                        {{ value }}
+                    </td>
+
+                    {% endfor %}
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PROCESS STATUS
+     ===================================================== -->
+
+<h2>
+    Process Status
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Process
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in range(process_names|length) %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ process_names[i] }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {% if finish[i] %}
+
+                            <span class="resource-badge available">
+                                CAN FINISH
+                            </span>
+
+                        {% else %}
+
+                            <span class="resource-badge unavailable">
+                                BLOCKED
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     DEADLOCK RESULT
+     ===================================================== -->
+
+<h2>
+    Detection Result
+</h2>
+
+<div class="
+    safety-result
+    {% if deadlock_exists %}
+        unsafe-state
+    {% else %}
+        safe-state
+    {% endif %}
+">
+
+    {% if deadlock_exists %}
+
+        <div class="safety-icon">
+            !
+        </div>
+
+        <div>
+
+            <h2>
+                DEADLOCK DETECTED
+            </h2>
+
+            <p>
+                One or more processes cannot proceed because
+                the required resources are held by other
+                blocked processes.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="safety-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <h2>
+                NO DEADLOCK
+            </h2>
+
+            <p>
+                All processes can eventually complete using
+                the currently available resources.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     DEADLOCKED PROCESSES
+     ===================================================== -->
+
+<h2>
+    Deadlocked Processes
+</h2>
+
+<div class="table-card">
+
+    {% if deadlocked_processes %}
+
+        <div class="safe-sequence">
+
+            {% for index in deadlocked_processes %}
+
+                <span class="sequence-process">
+
+                    {{ process_names[index] }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            No deadlocked processes.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     COMPLETION SEQUENCE
+     ===================================================== -->
+
+<h2>
+    Process Completion Sequence
+</h2>
+
+<div class="table-card">
+
+    {% if completed_sequence %}
+
+        <div class="safe-sequence">
+
+            {% for index in completed_sequence %}
+
+                <span class="sequence-process">
+
+                    {{ process_names[index] }}
+
+                </span>
+
+                {% if not loop.last %}
+
+                    <span class="sequence-arrow">
+                        →
+                    </span>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            No process can complete in the current state.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     OS MAPPING
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        Deadlock Detection OS Mapping
+    </h2>
+
+    <div class="mapping-grid">
+
+        <div>
+
+            <strong>
+                Patient
+            </strong>
+
+            <span>
+                → OS Process
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Hospital Resource
+            </strong>
+
+            <span>
+                → System Resource
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Allocation
+            </strong>
+
+            <span>
+                → Resource Currently Held
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Request
+            </strong>
+
+            <span>
+                → Resource Still Required
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Available
+            </strong>
+
+            <span>
+                → Free Resources
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                Deadlock
+            </strong>
+
+            <span>
+                → Circular Resource Waiting
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,557 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    Performance Analysis
+</h1>
+
+<p class="subtitle">
+    Analyze CPU scheduling efficiency and hospital resource utilization.
+</p>
+
+
+<!-- =====================================================
+     SUMMARY CARDS
+     ===================================================== -->
+
+<h2>
+    System Performance
+</h2>
+
+<div class="performance-grid">
+
+    <div class="performance-card">
+
+        <div class="performance-icon">
+            ⚙️
+        </div>
+
+        <div>
+
+            <span>
+                Total Processes
+            </span>
+
+            <h2>
+                {{ total_processes }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="performance-card">
+
+        <div class="performance-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <span>
+                Completed
+            </span>
+
+            <h2>
+                {{ completed_processes }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="performance-card">
+
+        <div class="performance-icon">
+            ⏱️
+        </div>
+
+        <div>
+
+            <span>
+                Avg Waiting Time
+            </span>
+
+            <h2>
+                {{ "%.2f"|format(
+                    average_waiting_time
+                ) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="performance-card">
+
+        <div class="performance-icon">
+            🔄
+        </div>
+
+        <div>
+
+            <span>
+                Avg Turnaround
+            </span>
+
+            <h2>
+                {{ "%.2f"|format(
+                    average_turnaround_time
+                ) }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CPU PERFORMANCE
+     ===================================================== -->
+
+<h2>
+    CPU Scheduling Performance
+</h2>
+
+<div class="performance-grid">
+
+    <div class="metric-card">
+
+        <span>
+            Average Waiting Time
+        </span>
+
+        <strong>
+            {{ "%.2f"|format(
+                average_waiting_time
+            ) }}
+        </strong>
+
+        <small>
+            time units
+        </small>
+
+    </div>
+
+
+    <div class="metric-card">
+
+        <span>
+            Average Turnaround Time
+        </span>
+
+        <strong>
+            {{ "%.2f"|format(
+                average_turnaround_time
+            ) }}
+        </strong>
+
+        <small>
+            time units
+        </small>
+
+    </div>
+
+
+    <div class="metric-card">
+
+        <span>
+            Average Response Time
+        </span>
+
+        <strong>
+            {{ "%.2f"|format(
+                average_response_time
+            ) }}
+        </strong>
+
+        <small>
+            time units
+        </small>
+
+    </div>
+
+
+    <div class="metric-card">
+
+        <span>
+            Throughput
+        </span>
+
+        <strong>
+            {{ "%.3f"|format(
+                throughput
+            ) }}
+        </strong>
+
+        <small>
+            processes / time unit
+        </small>
+
+    </div>
+
+
+    <div class="metric-card">
+
+        <span>
+            CPU Utilization
+        </span>
+
+        <strong>
+            {{ "%.2f"|format(
+                cpu_utilization
+            ) }}%
+        </strong>
+
+        <small>
+            CPU busy time
+        </small>
+
+    </div>
+
+
+    <div class="metric-card">
+
+        <span>
+            Resource Utilization
+        </span>
+
+        <strong>
+            {{ "%.2f"|format(
+                overall_resource_utilization
+            ) }}%
+        </strong>
+
+        <small>
+            allocated hospital resources
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PROCESS PERFORMANCE TABLE
+     ===================================================== -->
+
+<h2>
+    Process Performance
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>PID</th>
+
+                    <th>Patient</th>
+
+                    <th>Priority</th>
+
+                    <th>Arrival</th>
+
+                    <th>Burst</th>
+
+                    <th>Start</th>
+
+                    <th>Completion</th>
+
+                    <th>Waiting</th>
+
+                    <th>Turnaround</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for process in schedule %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            P{{ "%03d"|format(
+                                process["patient_id"]
+                            ) }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+                        {{ process["name"] }}
+                    </td>
+
+                    <td>
+                        {{ process["priority"] }}
+                    </td>
+
+                    <td>
+                        {{ process["arrival_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["burst_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["start_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["completion_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["waiting_time"] }}
+                    </td>
+
+                    <td>
+                        {{ process["turnaround_time"] }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        No processes available.
+                        Register patients first.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RESOURCE PERFORMANCE
+     ===================================================== -->
+
+<h2>
+    Resource Utilization
+</h2>
+
+<div class="table-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Resource
+                    </th>
+
+                    <th>
+                        Total
+                    </th>
+
+                    <th>
+                        Allocated
+                    </th>
+
+                    <th>
+                        Available
+                    </th>
+
+                    <th>
+                        Utilization
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for resource in resource_performance %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ resource["name"] }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+                        {{ resource["total"] }}
+                    </td>
+
+                    <td>
+                        {{ resource["allocated"] }}
+                    </td>
+
+                    <td>
+                        {{ resource["available"] }}
+                    </td>
+
+                    <td>
+
+                        <div class="utilization-cell">
+
+                            <div class="utilization-bar">
+
+                                <div
+                                    class="utilization-fill"
+                                    style="
+                                    width:
+                                    {{ resource['utilization'] }}%;
+                                    "
+                                >
+                                </div>
+
+                            </div>
+
+                            <strong>
+
+                                {{ "%.1f"|format(
+                                    resource["utilization"]
+                                ) }}%
+
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERFORMANCE EXPLANATION
+     ===================================================== -->
+
+<div class="info-card">
+
+    <h2>
+        OS Performance Metrics
+    </h2>
+
+    <div class="mapping-grid">
+
+        <div>
+
+            <strong>
+                Waiting Time
+            </strong>
+
+            <span>
+                → Time waiting in ready queue
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                Turnaround Time
+            </strong>
+
+            <span>
+                → Completion − Arrival
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                Response Time
+            </strong>
+
+            <span>
+                → First execution − Arrival
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                Throughput
+            </strong>
+
+            <span>
+                → Processes completed per time unit
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                CPU Utilization
+            </strong>
+
+            <span>
+                → CPU busy time / total elapsed time
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                Resource Utilization
+            </strong>
+
+            <span>
+                → Allocated / total resources
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
