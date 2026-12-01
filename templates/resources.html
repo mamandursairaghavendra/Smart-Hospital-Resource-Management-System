@@ -1,444 +1,353 @@
+```html
 {% extends "base.html" %}
 
 {% block content %}
 
-<h1>
-    Hospital Resource Management
-</h1>
+<div class="resource-page">
 
-<p class="subtitle">
-    Manage hospital resources and allocate them to patient processes.
-</p>
+    <h1>Hospital Resource Management</h1>
+    <p class="subtitle">
+        Monitor inventory, allocate resources, and track hospital capacity.
+    </p>
 
+    <!-- SUMMARY CARDS -->
+    {% set ns = namespace(total=0, allocated=0, available=0) %}
+    {% for r in resources %}
+        {% set ns.total = ns.total + r["total"] %}
+        {% set ns.allocated = ns.allocated + r["allocated"] %}
+        {% set ns.available = ns.available + r["available"] %}
+    {% endfor %}
 
-<!-- =====================================================
-     RESOURCE STATUS
-     ===================================================== -->
+    <div class="resource-summary">
+        <div class="resource-stat">
+            <span>Total Resource Units</span>
+            <strong>{{ ns.total }}</strong>
+            <small>Overall inventory</small>
+        </div>
 
-<h2>
-    Resource Status
-</h2>
+        <div class="resource-stat allocated-stat">
+            <span>Allocated Units</span>
+            <strong>{{ ns.allocated }}</strong>
+            <small>Currently in use</small>
+        </div>
 
-<div class="table-card">
+        <div class="resource-stat available-stat">
+            <span>Available Units</span>
+            <strong>{{ ns.available }}</strong>
+            <small>Ready for allocation</small>
+        </div>
 
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-                    <th>Resource</th>
-                    <th>Total</th>
-                    <th>Allocated</th>
-                    <th>Available</th>
-                    <th>Status</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                {% for resource in resources %}
-
-                <tr>
-
-                    <td>
-                        <strong>
-                            {{ resource["resource_name"] }}
-                        </strong>
-                    </td>
-
-                    <td>
-                        {{ resource["total"] }}
-                    </td>
-
-                    <td>
-                        {{ resource["allocated"] }}
-                    </td>
-
-                    <td>
-                        {{ resource["available"] }}
-                    </td>
-
-                    <td>
-
-                        {% if resource["available"] == 0 %}
-
-                            <span class="resource-badge unavailable">
-                                FULLY ALLOCATED
-                            </span>
-
-                        {% elif resource["available"] < resource["total"] %}
-
-                            <span class="resource-badge partial">
-                                PARTIALLY AVAILABLE
-                            </span>
-
-                        {% else %}
-
-                            <span class="resource-badge available">
-                                AVAILABLE
-                            </span>
-
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                {% else %}
-
-                <tr>
-
-                    <td colspan="5">
-                        No resources available.
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
+        <div class="resource-stat utilization-stat">
+            <span>Overall Utilization</span>
+            <strong>
+                {{ "%.1f"|format(ns.allocated / ns.total * 100 if ns.total > 0 else 0) }}%
+            </strong>
+            <small>Allocated / total capacity</small>
+        </div>
     </div>
 
-</div>
+    <!-- RESOURCE INVENTORY -->
+    <h2>Resource Inventory and Utilization</h2>
 
-
-<!-- =====================================================
-     ALLOCATION FORM
-     ===================================================== -->
-
-<h2>
-    Allocate Resource
-</h2>
-
-<div class="form-card">
-
-    <form
-        method="POST"
-        action="{{ url_for('resources') }}"
-    >
-
-        <div class="form-grid">
-
-            <!-- Patient -->
-
-            <div class="form-group">
-
-                <label>
-                    Select Patient
-                </label>
-
-                <select
-                    name="patient_id"
-                    required
-                >
-
-                    <option value="">
-                        Select Patient
-                    </option>
-
-                    {% for patient in patients %}
-
-                    <option
-                        value="{{ patient['patient_id'] }}"
-                    >
-                        P{{ "%03d"|format(patient["patient_id"]) }}
-                        -
-                        {{ patient["name"] }}
-                        -
-                        {{ patient["department"] }}
-                    </option>
-
-                    {% endfor %}
-
-                </select>
-
-            </div>
-
-
-            <!-- Resource -->
-
-            <div class="form-group">
-
-                <label>
-                    Select Resource
-                </label>
-
-                <select
-                    name="resource_id"
-                    required
-                >
-
-                    <option value="">
-                        Select Resource
-                    </option>
-
+    <div class="table-card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Total Units</th>
+                        <th>Allocated</th>
+                        <th>Available</th>
+                        <th>Utilization</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
                     {% for resource in resources %}
+                        {% set total = resource["total"] %}
+                        {% set allocated = resource["allocated"] %}
+                        {% set available = resource["available"] %}
+                        {% set percentage = allocated / total * 100 if total > 0 else 0 %}
 
-                    <option
-                        value="{{ resource['resource_id'] }}"
-                    >
-                        {{ resource["resource_name"] }}
-                        -
-                        Available:
-                        {{ resource["available"] }}
-                    </option>
-
+                        <tr>
+                            <td>
+                                <strong>{{ resource["resource_name"] }}</strong>
+                            </td>
+                            <td>{{ total }}</td>
+                            <td>{{ allocated }}</td>
+                            <td>{{ available }}</td>
+                            <td class="utilization-cell">
+                                <div class="utilization-label">
+                                    {{ "%.1f"|format(percentage) }}%
+                                </div>
+                                <div class="resource-progress">
+                                    <div
+                                        class="resource-progress-fill"
+                                        style="width: {{ [percentage, 100]|min }}%;">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if available == 0 %}
+                                    <span class="resource-badge unavailable">
+                                        FULLY ALLOCATED
+                                    </span>
+                                {% elif allocated > 0 %}
+                                    <span class="resource-badge partial">
+                                        PARTIALLY ALLOCATED
+                                    </span>
+                                {% else %}
+                                    <span class="resource-badge available">
+                                        FULLY AVAILABLE
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6">No resources found.</td>
+                        </tr>
                     {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-                </select>
+    <!-- ALLOCATION FORM -->
+    <h2>Allocate Hospital Resources</h2>
+
+    <div class="form-card">
+        <form method="POST" action="{{ url_for('resources') }}">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="patient_id">Select Patient</label>
+                    <select name="patient_id" id="patient_id" required>
+                        <option value="">Select patient</option>
+                        {% for patient in patients %}
+                            <option value="{{ patient['patient_id'] }}">
+                                P{{ "%03d"|format(patient["patient_id"]) }}
+                                - {{ patient["name"] }}
+                                - {{ patient["department"] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="resource_id">Select Resource</label>
+                    <select name="resource_id" id="resource_id" required>
+                        <option value="">Select resource</option>
+                        {% for resource in resources %}
+                            <option
+                                value="{{ resource['resource_id'] }}"
+                                data-available="{{ resource['available'] }}"
+                                {% if resource["available"] == 0 %}disabled{% endif %}>
+                                {{ resource["resource_name"] }}
+                                — {{ resource["available"] }} available
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="units">Number of Units</label>
+                    <input
+                        type="number"
+                        id="units"
+                        name="units"
+                        min="1"
+                        placeholder="Select a resource first"
+                        required
+                        disabled>
+                    <small id="availability-help">
+                        Select a resource to view its available capacity.
+                    </small>
+                </div>
 
             </div>
 
-
-            <!-- Units -->
-
-            <div class="form-group">
-
-                <label>
-                    Number of Units
-                </label>
-
-                <input
-                    type="number"
-                    name="units"
-                    min="1"
-                    placeholder="Example: 1"
-                    required
-                >
-
+            <div class="resource-note">
+                <strong>Allocation rule:</strong>
+                Requested units must not exceed available units.
+                Allocation is recorded against the selected patient.
             </div>
 
+            <button
+                type="submit"
+                class="primary-button"
+                id="allocate-button"
+                disabled>
+                Allocate Resource
+            </button>
+        </form>
+    </div>
+
+    <!-- RESOURCE ALLOCATION HISTORY -->
+    <h2>Resource Allocation Table</h2>
+
+    <p class="subtitle">
+        Track which patient received each resource, when it was allocated,
+        and when the work was completed and the resource released.
+    </p>
+
+    <div class="table-card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Allocation ID</th>
+                        <th>Patient</th>
+                        <th>Department</th>
+                        <th>Resource</th>
+                        <th>Units</th>
+                        <th>Status</th>
+                        <th>Allocated Time</th>
+                        <th>Released Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for allocation in allocations %}
+                        <tr>
+                            <td>
+                                A{{ "%03d"|format(allocation["allocation_id"]) }}
+                            </td>
+
+                            <td>
+                                {% if allocation["patient_id"] %}
+                                    P{{ "%03d"|format(allocation["patient_id"]) }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                                - {{ allocation["patient_name"] or "Patient deleted" }}
+                            </td>
+
+                            <td>{{ allocation["department"] or "—" }}</td>
+                            <td>{{ allocation["resource_name"] or "Resource deleted" }}</td>
+                            <td>{{ allocation["allocated_units"] }}</td>
+
+                            <td>
+                                {% if allocation["status"] == "COMPLETED" %}
+                                    <span class="resource-badge available">
+                                        COMPLETED / RELEASED
+                                    </span>
+                                {% else %}
+                                    <span class="resource-badge partial">
+                                        ALLOCATED / IN USE
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ allocation["allocated_at"] or "Time unavailable" }}
+                            </td>
+
+                            <td>
+                                {% if allocation["status"] == "COMPLETED" %}
+                                    {{ allocation["completed_at"] or "Time unavailable" }}
+                                {% else %}
+                                    Not released yet
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if allocation["status"] == "ALLOCATED" %}
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('release_resource', allocation_id=allocation['allocation_id']) }}"
+                                        class="inline-form"
+                                        onsubmit="return confirm('Complete this work and release the resources?');">
+                                        <button type="submit" class="release-button">
+                                            Complete Work
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span>Finished</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9">
+                                No resource allocations recorded yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-
-
-        <div class="resource-note">
-
-            <strong>
-                Resource Allocation:
-            </strong>
-
-            Only currently available resources can be
-            allocated to a patient.
-
-        </div>
-
-
-        <button
-            type="submit"
-            class="primary-button"
-        >
-            Allocate Resource
-        </button>
-
-    </form>
-
-</div>
-
-
-<!-- =====================================================
-     CURRENT ALLOCATIONS
-     ===================================================== -->
-
-<h2>
-    Current Resource Allocations
-</h2>
-
-<div class="table-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>Allocation ID</th>
-                    <th>Patient</th>
-                    <th>Department</th>
-                    <th>Resource</th>
-                    <th>Units</th>
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                {% for allocation in allocations %}
-
-                <tr>
-
-                    <td>
-                        A{{ "%03d"|format(allocation["allocation_id"]) }}
-                    </td>
-
-                    <td>
-
-                        <strong>
-                            P{{ "%03d"|format(allocation["patient_id"]) }}
-                        </strong>
-
-                        -
-                        {{ allocation["patient_name"] }}
-
-                    </td>
-
-                    <td>
-                        {{ allocation["department"] }}
-                    </td>
-
-                    <td>
-                        {{ allocation["resource_name"] }}
-                    </td>
-
-                    <td>
-                        {{ allocation["allocated_units"] }}
-                    </td>
-
-                    <td>
-
-                        <form
-                            method="POST"
-                            action="{{ url_for(
-                                'release_resource',
-                                allocation_id=allocation['allocation_id']
-                            ) }}"
-                            class="inline-form"
-                        >
-
-                            <button
-                                type="submit"
-                                class="release-button"
-                            >
-                                Release
-                            </button>
-
-                        </form>
-
-                    </td>
-
-                </tr>
-
-                {% else %}
-
-                <tr>
-
-                    <td colspan="6">
-                        No resources have been allocated yet.
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
     </div>
 
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const resourceSelect = document.getElementById("resource_id");
+    const unitsInput = document.getElementById("units");
+    const helpText = document.getElementById("availability-help");
+    const allocateButton = document.getElementById("allocate-button");
 
-<!-- =====================================================
-     OS RESOURCE CONCEPT
-     ===================================================== -->
+    function updateAvailability() {
+        const selectedOption =
+            resourceSelect.options[resourceSelect.selectedIndex];
 
-<div class="info-card">
+        const available = selectedOption
+            ? parseInt(selectedOption.dataset.available || "0", 10)
+            : 0;
 
-    <h2>
-        OS Resource Management Concept
-    </h2>
+        if (!resourceSelect.value || available <= 0) {
+            unitsInput.value = "";
+            unitsInput.disabled = true;
+            unitsInput.removeAttribute("max");
+            unitsInput.placeholder = "Select an available resource";
+            helpText.textContent =
+                "Select a resource with available capacity.";
+            allocateButton.disabled = true;
+            return;
+        }
 
-    <div class="mapping-grid">
+        unitsInput.disabled = false;
+        unitsInput.max = available;
+        unitsInput.placeholder = "Enter units (1-" + available + ")";
+        helpText.textContent =
+            available + " unit(s) available for allocation.";
+        validateForm();
+    }
 
-        <div>
+    function validateForm() {
+        const availableOption =
+            resourceSelect.options[resourceSelect.selectedIndex];
 
-            <strong>
-                Hospital Resource
-            </strong>
+        const available = availableOption
+            ? parseInt(availableOption.dataset.available || "0", 10)
+            : 0;
 
-            <span>
-                → System Resource
-            </span>
+        const units = parseInt(unitsInput.value || "0", 10);
+        const patientSelected =
+            document.getElementById("patient_id").value !== "";
 
-        </div>
+        allocateButton.disabled = !(
+            patientSelected &&
+            resourceSelect.value &&
+            units >= 1 &&
+            units <= available
+        );
 
+        if (units > available && available > 0) {
+            helpText.textContent =
+                "Requested units exceed availability. Maximum: " + available;
+        }
+    }
 
-        <div>
+    resourceSelect.addEventListener("change", updateAvailability);
+    unitsInput.addEventListener("input", validateForm);
+    document.getElementById("patient_id")
+        .addEventListener("change", validateForm);
 
-            <strong>
-                Patient
-            </strong>
-
-            <span>
-                → OS Process
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong>
-                Resource Allocation
-            </strong>
-
-            <span>
-                → Resource Assignment
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong>
-                Available
-            </strong>
-
-            <span>
-                → Free Resource
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong>
-                Allocated
-            </strong>
-
-            <span>
-                → Resource In Use
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong>
-                Release
-            </strong>
-
-            <span>
-                → Resource Returned
-            </span>
-
-        </div>
-
-    </div>
-
-</div>
+    updateAvailability();
+});
+</script>
 
 {% endblock %}
+```
